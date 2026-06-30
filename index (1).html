@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Ejecutivo - Universidad</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+
+<aside class="sidebar">
+    <h2><i class="fa-solid fa-building-columns"></i> Universidad</h2>
+    <nav>
+        <a href="#"><i class="fa-solid fa-chart-line"></i> Dashboard</a>
+        <a href="#"><i class="fa-solid fa-user-graduate"></i> Estudiantes</a>
+        <a href="#"><i class="fa-solid fa-money-bill-trend-up"></i> Finanzas</a>
+        <a href="#"><i class="fa-solid fa-graduation-cap"></i> Académico</a>
+    </nav>
+</aside>
+
+<main class="main">
+<header class="topbar">
+<div>
+<h1>Dashboard Ejecutivo</h1>
+<p>Sistema de Gestión Universitaria</p>
+<p><strong>Autor:</strong> Esteban Alejandro Gabarrete Agurcia</p>
+</div>
+
+<div class="actions">
+<input type="file" id="excelFile" accept=".xlsx,.xls">
+<select id="campusFilter"><option value="">Todos los campus</option></select>
+<select id="facultadFilter"><option value="">Todas las facultades</option></select>
+<select id="anioFilter"><option value="">Todos los años</option></select>
+<button id="resetBtn">Restablecer</button>
+</div>
+</header>
+
+<section class="cards">
+<div class="card"><h3>Estudiantes</h3><h2 id="kpiEstudiantes">0</h2></div>
+<div class="card"><h3>Docentes</h3><h2 id="kpiDocentes">0</h2></div>
+<div class="card"><h3>Graduados</h3><h2 id="kpiGraduados">0</h2></div>
+<div class="card"><h3>Ingresos</h3><h2 id="kpiIngresos">L 0</h2></div>
+<div class="card"><h3>Gastos</h3><h2 id="kpiGastos">L 0</h2></div>
+<div class="card"><h3>Promedio</h3><h2 id="kpiPromedio">0</h2></div>
+</section>
+
+<section class="charts">
+<div class="panel"><h3>Estudiantes por Facultad</h3><canvas id="chartStudents"></canvas></div>
+<div class="panel"><h3>Ingresos vs Gastos</h3><canvas id="chartFinance"></canvas></div>
+<div class="panel"><h3>Graduados por Año</h3><canvas id="chartGraduados"></canvas></div>
+<div class="panel"><h3>Satisfacción</h3><canvas id="chartSatisfaccion"></canvas></div>
+</section>
+
+<section class="panel">
+<h2>Resumen por Facultad</h2>
+<table>
+<thead><tr><th>Facultad</th><th>Estudiantes</th><th>Docentes</th><th>Graduados</th><th>Promedio</th></tr></thead>
+<tbody id="tablaResumen"></tbody>
+</table>
+</section>
+
+<footer>Proyecto de Inteligencia Artificial - Dashboard Ejecutivo 2026</footer>
+</main>
+
+<script src="js/script.js"></script>
+</body>
+</html>
